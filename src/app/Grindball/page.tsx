@@ -7,8 +7,8 @@ import styles from "./grind-ball.module.css";
 
 const title = "Grind Ball";
 const description = "Take real swings in the cage and play them out in a 3D ballpark. A baseball game built by The Grind Baseball Lab in Venice, Florida.";
-const derbyArt = "/grind-ball/derby.webp";
-const derbyDescription = "Grind Ball artwork showing a batter finishing a swing under stadium lights";
+const plateImage = "/grind-ball/plate-action.webp";
+const plateDescription = "Close-up from Grind Ball of a hitter swinging at a pitch at Sunset Park";
 
 export const metadata: Metadata = {
   title,
@@ -20,15 +20,28 @@ export const metadata: Metadata = {
     siteName: "The Grind Baseball Lab",
     title,
     description,
-    images: [{ url: derbyArt, width: 1440, height: 810, alt: derbyDescription }],
+    images: [{ url: plateImage, width: 1440, height: 810, alt: plateDescription }],
   },
-  twitter: { card: "summary_large_image", title, description, images: [derbyArt] },
+  twitter: { card: "summary_large_image", title, description, images: [plateImage] },
 };
 
 const modes = [
   { name: "Team Game", description: "Set your lineup and take turns at the plate. Your hits put runners on, drive in runs, and decide the game." },
   { name: "Home Run Derby", description: "Pick a park and see who can clear the fence the most. The longest home run breaks a tie." },
   { name: "Target Challenge", description: "Aim for targets around the diamond. Get closer for more points and earn a bonus by hitting the target." },
+];
+
+const gameplay = [
+  { file: "grounder", caption: "Field the grounder", alt: "A Grind Ball shortstop gets their glove down in front of a rolling baseball" },
+  { file: "throw-to-first", caption: "Make the throw", alt: "The shortstop releases an overhand throw across the diamond" },
+  { file: "play-at-first", caption: "Race to the bag", alt: "A first baseman with a foot on the bag awaits the throw as the runner approaches" },
+];
+
+const rewards = [
+  { file: "reward-eye-black", name: "Lightning eye black", milestone: "First hit", alt: "Black lightning bolts under the player’s eyes" },
+  { file: "reward-gloves", name: "Gold stitch batting gloves", milestone: "10 total bases", alt: "Black batting gloves with gold trim" },
+  { file: "reward-lenses", name: "Violet mirror lenses", milestone: "First home run", alt: "Purple mirrored wraparound lenses worn by the player" },
+  { file: "reward-mitt", name: "Ice storm sliding mitt", milestone: "10 hits", alt: "Blue sliding mitt on the player’s hand" },
 ];
 
 export default async function GrindBallPage() {
@@ -41,6 +54,7 @@ export default async function GrindBallPage() {
           <Link className={styles.wordmark} href="/Grindball" aria-current="page">GRIND<span>BALL</span></Link>
           <div className={styles.navLinks}>
             <a href="#how-it-plays">How it plays</a>
+            <a href="#player-and-gear">Player &amp; gear</a>
             <a href="#play">Play at The Grind</a>
           </div>
         </nav>
@@ -59,26 +73,28 @@ export default async function GrindBallPage() {
               <a className={styles.button} href="#play">Ask about playing</a>
               <p className={styles.launch}>Coming soon to The Grind in Venice, Florida</p>
             </div>
-            <Image className={styles.heroArt} src={derbyArt} width={1440} height={810}
-              sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 58vw, 748px"
-              alt={derbyDescription} preload />
+            <figure className={styles.heroFrame}>
+              <Image className={styles.heroArt} src={plateImage} width={1440} height={810}
+                sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 58vw, 748px"
+                alt={plateDescription} preload />
+              <figcaption>Captured in-game at Sunset Park</figcaption>
+            </figure>
           </div>
         </section>
 
         <section id="how-it-plays" className={`${styles.shell} ${styles.section}`} aria-labelledby="how-title">
+          <h2 id="how-title">See the whole play</h2>
+          <p className={styles.sectionLead}>
+            Hit a grounder and watch the defense turn it into a race to first. Drive one deep and see your exit velocity, launch angle, and distance on screen.
+          </p>
           <div className={styles.gameplay}>
-            <figure className={styles.field}>
-              <Image src="/grind-ball/field.webp" width={1120} height={630}
-                sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 50vw, 640px"
-                alt="Actual Grind Ball game view from behind home plate at Foundry Field" />
-              <figcaption>In-game view at Foundry Field</figcaption>
-            </figure>
-            <div>
-              <h2 id="how-title">From the cage to the ballpark</h2>
-              <p className={styles.bodyCopy}>
-                Watch your grounder find a gap or your fly ball carry to the wall. See your exit velocity, launch angle, and distance on screen, then step back in and see what your next swing can do.
-              </p>
-            </div>
+            {gameplay.map((shot) => (
+              <figure className={styles.field} key={shot.file}>
+                <Image src={`/grind-ball/${shot.file}.webp`} width={960} height={540}
+                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 33vw, 404px" alt={shot.alt} />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
           </div>
           <ul className={styles.modes} aria-label="Ways to play">
             {modes.map((mode) => (
@@ -88,6 +104,42 @@ export default async function GrindBallPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="player-and-gear" className={styles.progression} aria-labelledby="player-title">
+          <div className={`${styles.shell} ${styles.section}`}>
+            <h2 id="player-title">Build your player. Earn your gear.</h2>
+            <p className={styles.sectionLead}>
+              Create a player that looks like you, then put them in the lineup. Hits in team games and tournaments count toward achievements for saved players.
+            </p>
+            <div className={styles.progressViews}>
+              <figure className={styles.field}>
+                <Image src="/grind-ball/avatar-builder.webp" width={1250} height={703}
+                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 50vw, 610px"
+                  alt="Grind Ball’s avatar editor with a 3D player and options for faces, skin tones, and gear" />
+                <figcaption>Pick your player’s look in the 3D avatar builder.</figcaption>
+              </figure>
+              <figure className={styles.field}>
+                <Image src="/grind-ball/achievements.webp" width={980} height={620}
+                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 50vw, 610px"
+                  alt="Grind Ball’s achievements screen with earned rewards, progress bars, and Try on buttons" />
+                <figcaption>Track milestones and try on gear you’ve earned.</figcaption>
+              </figure>
+            </div>
+            <ul className={styles.rewards} aria-label="Gear rewards">
+              {rewards.map((reward) => (
+                <li key={reward.file}>
+                  <Image src={`/grind-ball/${reward.file}.webp`} width={560} height={560}
+                    sizes="(max-width: 700px) 45vw, (max-width: 1280px) 24vw, 295px" alt={reward.alt} />
+                  <div>
+                    <h3>{reward.name}</h3>
+                    <p>{reward.milestone}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <a className={styles.textLink} href="https://clubhouse.grindbaseballlab.com/">Explore the player Clubhouse</a>
+          </div>
         </section>
 
         <section id="play" className={styles.play} aria-labelledby="play-title">
