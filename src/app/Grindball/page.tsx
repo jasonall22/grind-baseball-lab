@@ -7,8 +7,8 @@ import styles from "./grind-ball.module.css";
 
 const title = "Grind Ball";
 const description = "Take real swings in the cage and play them out in a 3D ballpark. A baseball game built by The Grind Baseball Lab in Venice, Florida.";
-const plateImage = "/grind-ball/plate-action.webp";
-const plateDescription = "Close-up from Grind Ball of a hitter swinging at a pitch at Sunset Park";
+const celebrationImage = "/grind-ball/home-run-celebration.webp";
+const celebrationDescription = "Grind Ball teammates cheer for the hitter at home plate after a home run";
 
 export const metadata: Metadata = {
   title,
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     siteName: "The Grind Baseball Lab",
     title,
     description,
-    images: [{ url: plateImage, width: 1440, height: 810, alt: plateDescription }],
+    images: [{ url: celebrationImage, width: 1440, height: 810, alt: celebrationDescription }],
   },
-  twitter: { card: "summary_large_image", title, description, images: [plateImage] },
+  twitter: { card: "summary_large_image", title, description, images: [celebrationImage] },
 };
 
 const modes = [
@@ -32,7 +32,7 @@ const modes = [
 ];
 
 const gameplay = [
-  { file: "grounder", caption: "Field the grounder", alt: "A Grind Ball shortstop gets their glove down in front of a rolling baseball" },
+  { file: "home-run-fireworks", caption: "Home run fireworks", alt: "Colorful in-game fireworks burst over the outfield after a home run" },
   { file: "throw-to-first", caption: "Make the throw", alt: "The shortstop releases an overhand throw across the diamond" },
   { file: "play-at-first", caption: "Race to the bag", alt: "A first baseman with a foot on the bag awaits the throw as the runner approaches" },
 ];
@@ -78,18 +78,18 @@ export default async function GrindBallPage() {
               <p className={styles.launch}>Coming soon to The Grind in Venice, Florida</p>
             </div>
             <figure className={styles.heroFrame}>
-              <Image className={styles.heroArt} src={plateImage} width={1440} height={810}
+              <Image className={styles.heroArt} src={celebrationImage} width={1440} height={810}
                 sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 58vw, 748px"
-                alt={plateDescription} preload />
-              <figcaption>Captured in-game at Sunset Park</figcaption>
+                alt={celebrationDescription} preload />
+              <figcaption>Home run celebration at Sunset Park</figcaption>
             </figure>
           </div>
         </section>
 
         <section id="how-it-plays" className={`${styles.shell} ${styles.section}`} aria-labelledby="how-title">
-          <h2 id="how-title">See the whole play</h2>
+          <h2 id="how-title">See the action up close</h2>
           <p className={styles.sectionLead}>
-            Hit a grounder and watch the defense turn it into a race to first. Drive one deep and see your exit velocity, launch angle, and distance on screen.
+            Clear the fence and watch the fireworks. On a close play, follow the throw and the runner to first. See your exit velocity, launch angle, and distance on screen.
           </p>
           <div className={styles.gameplay}>
             {gameplay.map((shot) => (
@@ -172,3 +172,4 @@ export default async function GrindBallPage() {
     </div>
   );
 }
+
