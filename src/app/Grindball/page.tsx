@@ -38,14 +38,14 @@ const gameplay = [
 ];
 
 const gear = [
-  { file: "reward-lenses", name: "Sunglasses", detail: "Violet Mirror lenses · First home run", alt: "Purple mirrored shield sunglasses worn by the player" },
-  { file: "reward-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Blue sliding mitt on the player’s hand" },
-  { file: "locker-chain", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain on a Clubhouse avatar" },
-  { file: "locker-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "White cleats on a Clubhouse avatar" },
-  { file: "locker-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Clubhouse avatar wearing a tan fielding glove at waist height" },
-  { file: "locker-bat", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Crimson barrel bat beside a player wearing a fielding glove and sunglasses in the 3D locker" },
-  { file: "reward-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold trim" },
-  { file: "reward-eye-black", name: "Eye black", detail: "Lightning eye black · First hit", alt: "Black lightning bolts under the player’s eyes" },
+  { file: "gear-catalog-sunglasses", name: "Sunglasses", detail: "Violet Mirror lenses · First home run", alt: "Close-up of a player wearing purple mirrored shield sunglasses" },
+  { file: "gear-catalog-sliding-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Ice blue sliding mitt with a black wrist strap and white chevrons" },
+  { file: "gear-catalog-necklace", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain necklace" },
+  { file: "gear-catalog-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "A pair of white cleats with gold accents" },
+  { file: "gear-catalog-fielding-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Open tan fielding glove with a webbed pocket" },
+  { file: "gear-catalog-bats", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Three bats with maple, black, and crimson barrels" },
+  { file: "gear-catalog-batting-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold stitching" },
+  { file: "gear-catalog-eye-black", name: "Eye black", detail: "Lightning eye black · First hit", alt: "Close-up of lightning bolt eye black under the player’s eyes" },
 ];
 
 export default async function GrindBallPage() {
@@ -172,4 +172,3 @@ export default async function GrindBallPage() {
     </div>
   );
 }
-
