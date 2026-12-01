@@ -118,9 +118,9 @@ export default async function GrindBallPage() {
             </p>
             <div className={styles.progressViews}>
               <figure className={styles.field}>
-                <Image src="/grind-ball/avatar-builder.webp" width={1250} height={703}
+                <Image src="/grind-ball/avatar-builder-softball.webp" width={1180} height={550}
                   sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 50vw, 610px"
-                  alt="Grind Ball’s avatar editor with a 3D player and options for faces, skin tones, and gear" />
+                  alt="A softball player with a bat on her shoulder next to the Clubhouse hairstyle picker" />
                 <figcaption>Pick your player’s look in the 3D avatar builder.</figcaption>
               </figure>
               <figure className={styles.field}>
