@@ -1,6 +1,7 @@
 // src/app/page.tsx
 
 import { preload } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import { getInitialHeroData } from "@/lib/getHeroData";
@@ -117,16 +118,21 @@ export default async function HomePage() {
       {/* HERO */}
       <HeroSlider initialData={heroData} />
 
-      <section aria-labelledby="clubhouse-promo" className="border-y border-[#294763] bg-[#0e2032] text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6">
+      <section aria-labelledby="grind-ball-promo" className="border-y border-[#294763] bg-[#0e2032] text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-5 px-6 py-8 md:grid-cols-[minmax(0,320px)_1fr] md:gap-8">
+          <Image src="/grind-ball/derby.webp" width={1440} height={810} alt="Grind Ball batter under the stadium lights"
+            sizes="(max-width: 495px) calc(100vw - 48px), (max-width: 767px) 448px, 320px"
+            className="h-auto w-full max-w-md rounded-lg border border-[#3a5775]" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ffd578]">Coming soon</p>
-            <h2 id="clubhouse-promo" className="mt-1 text-2xl font-extrabold">Grind Ball Clubhouse</h2>
-            <p className="mt-1 text-sm text-slate-200">Build your own player and step into your 3D locker.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#ffd578]">Coming soon to The Grind</p>
+            <h2 id="grind-ball-promo" className="mt-1 text-3xl font-extrabold">Grind Ball</h2>
+            <p className="mt-2 max-w-lg text-base text-slate-200">
+              Hit real baseballs in our cages and watch your swings play out in a 3D ballpark. Built here at The Grind Baseball Lab.
+            </p>
+            <Link href="/Grindball" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#ffd578] px-5 font-bold text-[#111d2a] hover:bg-[#ffe7ad]">
+              Explore Grind Ball
+            </Link>
           </div>
-          <Link href="/clubhouse" className="inline-flex min-h-11 items-center rounded-lg border border-[#6ea8d3] px-5 font-bold text-white hover:bg-white/10">
-            See what’s coming
-          </Link>
         </div>
       </section>
 
