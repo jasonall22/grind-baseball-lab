@@ -12,6 +12,7 @@ function isPublicPath(pathname: string) {
     pathname === "/signup" ||
     pathname === "/contact" ||
     pathname === "/clubhouse" ||
+    pathname === "/Grindball" ||
     pathname === "/liability"
   ) {
     return true;
@@ -54,6 +55,12 @@ async function getUserRole(
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
+  if (pathname === "/grindball") {
+    const url = req.nextUrl.clone();
+    url.pathname = "/Grindball";
+    return NextResponse.redirect(url, 308);
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 

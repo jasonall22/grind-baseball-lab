@@ -57,7 +57,7 @@ export default function SiteNav() {
       { label: "BOOK NOW", href: "#pricing" },
       { label: "OUR PLACE", href: "#our-place" },
       { label: "TRAINERS", href: "#trainers" },
-      { label: "CLUBHOUSE", href: "/clubhouse" },
+      { label: "GRIND BALL", href: "/Grindball" },
       { label: "LIABILITY WAIVER", href: "/liability" },
       { label: "CONTACT US", href: "/contact" },
     ],
@@ -169,7 +169,7 @@ export default function SiteNav() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[11px] leading-none tracking-[0.28em] hover:text-white ${item.href === "/clubhouse" ? "font-bold text-[#64beff]" : "text-white/80"}`}
+                  className={`text-[11px] leading-none tracking-[0.28em] hover:text-white ${item.href === "/Grindball" ? "font-bold text-[#64beff]" : "text-white/80"}`}
                 >
                   {item.label}
                 </Link>
@@ -263,7 +263,7 @@ export default function SiteNav() {
                 <button
                   key={item.href}
                   onClick={() => goTo(item.href)}
-                  className={`text-left text-2xl font-semibold ${item.href === "/clubhouse" ? "text-[#64beff]" : ""}`}
+                  className={`text-left text-2xl font-semibold ${item.href === "/Grindball" ? "text-[#64beff]" : ""}`}
                 >
                   {item.label}
                 </button>

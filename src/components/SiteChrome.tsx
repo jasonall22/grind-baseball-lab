@@ -7,6 +7,10 @@ import type { WebsiteSettings } from "@/lib/websiteSettings";
 
 export default function SiteChrome({ children, settings }: { children: React.ReactNode; settings: WebsiteSettings }) {
   const pathname = usePathname();
+  if (pathname === "/Grindball") {
+    return <>{children}</>;
+  }
+
   const isStandaloneRoute = pathname?.startsWith("/admin");
 
   if (isStandaloneRoute) {
