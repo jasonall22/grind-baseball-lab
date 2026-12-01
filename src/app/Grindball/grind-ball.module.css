@@ -231,7 +231,11 @@
   background: #122235;
 }
 
-.rewards img { border: 0; border-radius: 0; }
+.rewards img {
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 50% 43%, #2e485f 0%, #192e41 58%, #101d2b 100%);
+}
 .rewards li > div { padding: .8rem .9rem; }
 .rewards h4 { color: #fff4df; font-weight: 800; }
 .rewards li:first-child { border-color: #ad8651; }
