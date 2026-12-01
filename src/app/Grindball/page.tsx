@@ -37,11 +37,15 @@ const gameplay = [
   { file: "play-at-first", caption: "Race to the bag", alt: "A first baseman with a foot on the bag awaits the throw as the runner approaches" },
 ];
 
-const rewards = [
-  { file: "reward-eye-black", name: "Lightning eye black", milestone: "First hit", alt: "Black lightning bolts under the player’s eyes" },
-  { file: "reward-gloves", name: "Gold stitch batting gloves", milestone: "10 total bases", alt: "Black batting gloves with gold trim" },
-  { file: "reward-lenses", name: "Violet mirror lenses", milestone: "First home run", alt: "Purple mirrored wraparound lenses worn by the player" },
-  { file: "reward-mitt", name: "Ice storm sliding mitt", milestone: "10 hits", alt: "Blue sliding mitt on the player’s hand" },
+const gear = [
+  { file: "reward-lenses", name: "Sunglasses", detail: "Violet Mirror lenses · First home run", alt: "Purple mirrored shield sunglasses worn by the player" },
+  { file: "reward-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Blue sliding mitt on the player’s hand" },
+  { file: "gear-necklace", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain on a Clubhouse avatar" },
+  { file: "gear-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "White cleats on a Clubhouse avatar" },
+  { file: "gear-fielding-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Tan leather fielding glove worn by a Clubhouse avatar" },
+  { file: "gear-bat", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Crimson barrel bat beside the player in the 3D locker" },
+  { file: "reward-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold trim" },
+  { file: "reward-eye-black", name: "Eye black", detail: "Lightning eye black · First hit", alt: "Black lightning bolts under the player’s eyes" },
 ];
 
 export default async function GrindBallPage() {
@@ -126,14 +130,15 @@ export default async function GrindBallPage() {
                 <figcaption>Track milestones and try on gear you’ve earned.</figcaption>
               </figure>
             </div>
-            <ul className={styles.rewards} aria-label="Gear rewards">
-              {rewards.map((reward) => (
-                <li key={reward.file}>
-                  <Image src={`/grind-ball/${reward.file}.webp`} width={560} height={560}
-                    sizes="(max-width: 700px) 45vw, (max-width: 1280px) 24vw, 295px" alt={reward.alt} />
+            <h3 className={styles.gearTitle}>The gear lineup</h3>
+            <ul className={styles.rewards} aria-label="Gear lineup">
+              {gear.map((item) => (
+                <li key={item.file}>
+                  <Image src={`/grind-ball/${item.file}.webp`} width={560} height={560}
+                    sizes="(max-width: 700px) 45vw, (max-width: 1280px) 24vw, 295px" alt={item.alt} />
                   <div>
-                    <h3>{reward.name}</h3>
-                    <p>{reward.milestone}</p>
+                    <h4>{item.name}</h4>
+                    <p>{item.detail}</p>
                   </div>
                 </li>
               ))}

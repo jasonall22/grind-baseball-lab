@@ -208,11 +208,18 @@
   background: #101d2b;
 }
 
+.gearTitle {
+  margin-block: 2.4rem .9rem;
+  color: #fff4df;
+  font-size: 1.45rem;
+  font-weight: 830;
+}
+
 .rewards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  margin-block: 1.7rem .8rem;
+  margin-block: 0 .8rem;
   padding: 0;
   list-style: none;
 }
@@ -226,7 +233,8 @@
 
 .rewards img { border: 0; border-radius: 0; }
 .rewards li > div { padding: .8rem .9rem; }
-.rewards h3 { color: #fff4df; font-weight: 800; }
+.rewards h4 { color: #fff4df; font-weight: 800; }
+.rewards li:first-child { border-color: #ad8651; }
 .rewards p { margin-top: .15rem; color: #c9d5e5; font-size: .875rem; }
 
 .site h2 {
