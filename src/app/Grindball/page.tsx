@@ -40,10 +40,10 @@ const gameplay = [
 const gear = [
   { file: "reward-lenses", name: "Sunglasses", detail: "Violet Mirror lenses · First home run", alt: "Purple mirrored shield sunglasses worn by the player" },
   { file: "reward-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Blue sliding mitt on the player’s hand" },
-  { file: "gear-necklace", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain on a Clubhouse avatar" },
-  { file: "gear-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "White cleats on a Clubhouse avatar" },
-  { file: "gear-fielding-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Tan leather fielding glove worn by a Clubhouse avatar" },
-  { file: "gear-bat", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Crimson barrel bat beside the player in the 3D locker" },
+  { file: "locker-chain", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain on a Clubhouse avatar" },
+  { file: "locker-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "White cleats on a Clubhouse avatar" },
+  { file: "locker-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Clubhouse avatar wearing a tan fielding glove at waist height" },
+  { file: "locker-bat", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Crimson barrel bat beside a player wearing a fielding glove and sunglasses in the 3D locker" },
   { file: "reward-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold trim" },
   { file: "reward-eye-black", name: "Eye black", detail: "Lightning eye black · First hit", alt: "Black lightning bolts under the player’s eyes" },
 ];
