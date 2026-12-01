@@ -1,6 +1,7 @@
 // src/app/page.tsx
 
 import { preload } from "react-dom";
+import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import { getInitialHeroData } from "@/lib/getHeroData";
 import NewsUpdatesSection from "@/components/NewsUpdatesSection";
@@ -115,6 +116,19 @@ export default async function HomePage() {
 
       {/* HERO */}
       <HeroSlider initialData={heroData} />
+
+      <section aria-labelledby="clubhouse-promo" className="border-y border-[#294763] bg-[#0e2032] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ffd578]">Coming soon</p>
+            <h2 id="clubhouse-promo" className="mt-1 text-2xl font-extrabold">Grind Ball Clubhouse</h2>
+            <p className="mt-1 text-sm text-slate-200">Build your own player and step into your 3D locker.</p>
+          </div>
+          <Link href="/clubhouse" className="inline-flex min-h-11 items-center rounded-lg border border-[#6ea8d3] px-5 font-bold text-white hover:bg-white/10">
+            See what’s coming
+          </Link>
+        </div>
+      </section>
 
       {/* NEWS AND UPDATES */}
       <NewsUpdatesSection />
