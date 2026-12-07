@@ -7,8 +7,10 @@ import styles from "./grind-ball.module.css";
 
 const title = "Grind Ball";
 const description = "Take real swings in the cage and play them out in a 3D ballpark. A baseball game built by The Grind Baseball Lab in Venice, Florida.";
-const celebrationImage = "/grind-ball/home-run-celebration.webp";
+const currentImages = "/grind-ball/current-players";
+const celebrationImage = `${currentImages}/home-run-celebration.webp`;
 const celebrationDescription = "Grind Ball teammates cheer for the hitter at home plate after a home run";
+const playerPortraits = ["015", "037", "052", "094", "099", "114"];
 
 export const metadata: Metadata = {
   title,
@@ -33,19 +35,19 @@ const modes = [
 
 const gameplay = [
   { file: "home-run-fireworks", caption: "Home run fireworks", alt: "Colorful in-game fireworks burst over the outfield after a home run" },
-  { file: "throw-to-first", caption: "Make the throw", alt: "The shortstop releases an overhand throw across the diamond" },
-  { file: "play-at-first", caption: "Race to the bag", alt: "A first baseman with a foot on the bag awaits the throw as the runner approaches" },
+  { file: "throw-to-first", caption: "Make the throw", alt: "An infielder makes a throw across the diamond" },
+  { file: "play-at-first", caption: "Race to the bag", alt: "The first baseman and batter-runner converge at first base" },
 ];
 
 const gear = [
-  { file: "gear-catalog-sunglasses", name: "Sunglasses", detail: "Violet Mirror lenses · First home run", alt: "Close-up of a player wearing purple mirrored shield sunglasses" },
+  { file: "current-players/sunglasses", name: "Sunglasses", detail: "Grind Beacon Shades", alt: "Grind Beacon sunglasses from the Clubhouse" },
   { file: "gear-catalog-sliding-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Ice blue sliding mitt with a black wrist strap and white chevrons" },
   { file: "gear-catalog-necklace", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain necklace" },
   { file: "gear-catalog-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "A pair of white cleats with gold accents" },
   { file: "gear-catalog-fielding-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Open tan fielding glove with a webbed pocket" },
   { file: "gear-catalog-bats", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Three bats with maple, black, and crimson barrels" },
   { file: "gear-catalog-batting-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold stitching" },
-  { file: "gear-catalog-eye-black", name: "Eye black", detail: "Lightning eye black · First hit", alt: "Close-up of lightning bolt eye black under the player’s eyes" },
+  { file: "current-players/helmet", name: "Batting helmet", detail: "Grind Furnace Nine Yard Helmet", alt: "Grind Furnace Nine Yard batting helmet from the Clubhouse" },
 ];
 
 export default async function GrindBallPage() {
@@ -94,7 +96,7 @@ export default async function GrindBallPage() {
           <div className={styles.gameplay}>
             {gameplay.map((shot) => (
               <figure className={styles.field} key={shot.file}>
-                <Image src={`/grind-ball/${shot.file}.webp`} width={960} height={540}
+                <Image src={`${currentImages}/${shot.file}.webp`} width={960} height={540}
                   sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 33vw, 404px" alt={shot.alt} />
                 <figcaption>{shot.caption}</figcaption>
               </figure>
@@ -118,16 +120,20 @@ export default async function GrindBallPage() {
             </p>
             <div className={styles.progressViews}>
               <figure className={styles.field}>
-                <Image src="/grind-ball/avatar-builder-softball.webp" width={1180} height={550}
-                  sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 50vw, 610px"
-                  alt="A softball player with a bat on her shoulder next to the Clubhouse hairstyle picker" />
-                <figcaption>Pick your player’s look in the 3D avatar builder.</figcaption>
+                <div className={styles.playerPortraits}>
+                  {playerPortraits.map((number) => (
+                    <Image key={number} src={`${currentImages}/player-${number}.webp`} width={400} height={400}
+                      sizes="(max-width: 700px) 28vw, (max-width: 1280px) 16vw, 200px"
+                      alt={`Clubhouse player face ${number}`} />
+                  ))}
+                </div>
+                <figcaption>Choose your player’s look in the Clubhouse locker.</figcaption>
               </figure>
               <figure className={styles.field}>
-                <Image src="/grind-ball/achievements.webp" width={980} height={620}
+                <Image className={styles.battingView} src={`${currentImages}/clubhouse-at-bat.webp`} width={672} height={420}
                   sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1280px) 50vw, 610px"
-                  alt="Grind Ball’s achievements screen with earned rewards, progress bars, and Try on buttons" />
-                <figcaption>Track milestones and try on gear you’ve earned.</figcaption>
+                  alt="A Clubhouse player wearing her selected face and holding a bat in the batter’s box" />
+                <figcaption>Check in to bring your Clubhouse player to the plate.</figcaption>
               </figure>
             </div>
             <h3 className={styles.gearTitle}>The gear lineup</h3>
