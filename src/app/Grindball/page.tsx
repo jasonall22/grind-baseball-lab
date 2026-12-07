@@ -40,14 +40,14 @@ const gameplay = [
 ];
 
 const gear = [
-  { file: "current-players/sunglasses", name: "Sunglasses", detail: "Grind Beacon Shades", alt: "Grind Beacon sunglasses from the Clubhouse" },
-  { file: "gear-catalog-sliding-mitt", name: "Sliding mitt", detail: "Ice Storm mitt · 10 hits", alt: "Ice blue sliding mitt with a black wrist strap and white chevrons" },
-  { file: "gear-catalog-necklace", name: "Necklace", detail: "Gold or silver in the Clubhouse", alt: "Gold chain necklace" },
-  { file: "gear-catalog-cleats", name: "Cleats", detail: "Team colors or a custom finish", alt: "A pair of white cleats with gold accents" },
-  { file: "gear-catalog-fielding-glove", name: "Custom fielding glove", detail: "Natural tan, walnut, midnight, or oxblood", alt: "Open tan fielding glove with a webbed pocket" },
-  { file: "gear-catalog-bats", name: "Bats", detail: "Maple, black, or crimson in the Clubhouse", alt: "Three bats with maple, black, and crimson barrels" },
-  { file: "gear-catalog-batting-gloves", name: "Batting gloves", detail: "Gold Stitch gloves · 10 total bases", alt: "Black batting gloves with gold stitching" },
-  { file: "current-players/helmet", name: "Batting helmet", detail: "Grind Furnace Nine Yard Helmet", alt: "Grind Furnace Nine Yard batting helmet from the Clubhouse" },
+  { file: "tailgate-bat", name: "Grind Archive Tailgate Bat", detail: "Dawn Drill", alt: "A teal bat with a dark grip" },
+  { file: "clamp-glove", name: "Grind Clamp Glove", detail: "Cage Lights", alt: "A purple fielding glove with gold laces and trim" },
+  { file: "water-tower-helmet", name: "Grind Water Tower Yard Helmet", alt: "A bright blue batting helmet with a single ear guard" },
+  { file: "railstep-cleats", name: "Grind Railstep Cleats", detail: "Cage Lights", alt: "A pair of gray cleats with orange soles" },
+  { file: "skimmer-mitt", name: "Grind Skimmer Sliding Mitt", detail: "Late Shift", alt: "A blue sliding mitt with a light emblem on the palm" },
+  { file: "tack-batting-gloves", name: "Grind Tack Batting Gloves", detail: "Double Shift", alt: "A red and teal batting glove with a white dot pattern" },
+  { file: "sightline-shades", name: "Grind Sightline Shades", detail: "Late Shift", alt: "Wraparound sunglasses with red trim and blue-green lenses" },
+  { file: "anchor-chain", name: "Grind Anchor Chain", detail: "Double Shift", alt: "A blue and silver sports necklace" },
 ];
 
 export default async function GrindBallPage() {
@@ -136,15 +136,15 @@ export default async function GrindBallPage() {
                 <figcaption>Check in to bring your Clubhouse player to the plate.</figcaption>
               </figure>
             </div>
-            <h3 className={styles.gearTitle}>The gear lineup</h3>
+            <h3 id="gear-lineup" className={styles.gearTitle}>The gear lineup</h3>
             <ul className={styles.rewards} aria-label="Gear lineup">
               {gear.map((item) => (
                 <li key={item.file}>
-                  <Image src={`/grind-ball/${item.file}.webp`} width={560} height={560}
+                  <Image src={`/grind-ball/current-gear/${item.file}.webp`} width={560} height={560}
                     sizes="(max-width: 700px) 45vw, (max-width: 1280px) 24vw, 295px" alt={item.alt} />
                   <div>
                     <h4>{item.name}</h4>
-                    <p>{item.detail}</p>
+                    {item.detail && <p>{item.detail}</p>}
                   </div>
                 </li>
               ))}
