@@ -8,7 +8,11 @@ import styles from "./grind-ball.module.css";
 const title = "Grind Ball";
 const description = "Take real swings in the cage and play them out in a 3D ballpark. A baseball game built by The Grind Baseball Lab in Venice, Florida.";
 const currentImages = "/grind-ball/current-players";
-const celebrationImage = `${currentImages}/home-run-celebration.webp`;
+const celebrationImage = `${currentImages}/sunset-park-celebration-2560.webp`;
+const celebrationSources = [832, 1440, 2560]
+  .map((width) => `${currentImages}/sunset-park-celebration-${width}.webp ${width}w`)
+  .join(", ");
+const celebrationSizes = "(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 58vw, 748px";
 const celebrationDescription = "Grind Ball teammates cheer for the hitter at home plate after a home run";
 const playerPortraits = ["015", "037", "052", "094", "099", "114"];
 
@@ -22,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "The Grind Baseball Lab",
     title,
     description,
-    images: [{ url: celebrationImage, width: 1440, height: 810, alt: celebrationDescription }],
+    images: [{ url: celebrationImage, width: 2560, height: 1440, alt: celebrationDescription }],
   },
   twitter: { card: "summary_large_image", title, description, images: [celebrationImage] },
 };
@@ -80,9 +84,11 @@ export default async function GrindBallPage() {
               <p className={styles.launch}>Coming soon to The Grind in Venice, Florida</p>
             </div>
             <figure className={styles.heroFrame}>
-              <Image className={styles.heroArt} src={celebrationImage} width={1440} height={810}
-                sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1280px) 58vw, 748px"
-                alt={celebrationDescription} preload />
+              <picture>
+                <source type="image/webp" srcSet={celebrationSources} sizes={celebrationSizes} />
+                <Image className={styles.heroArt} src={celebrationImage} width={2560} height={1440}
+                  alt={celebrationDescription} loading="eager" fetchPriority="high" unoptimized />
+              </picture>
               <figcaption>Home run celebration at Sunset Park</figcaption>
             </figure>
           </div>
