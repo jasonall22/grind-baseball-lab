@@ -17,7 +17,7 @@ export default function GrindBallMembershipPage() {
         <nav className={styles.shell} aria-label="Grind Ball">
           <Link className={styles.wordmark} href="/Grindball">GRIND<span>BALL</span></Link>
           <div className={styles.navActions}>
-            <a className={styles.signIn} href={`${clubhouse}/login`}>Sign in</a>
+            <a className={styles.secondaryButton} href={`${clubhouse}/login`}>Log in</a>
             <a className={styles.button} href={`${clubhouse}/signup`}>Create Account</a>
           </div>
         </nav>

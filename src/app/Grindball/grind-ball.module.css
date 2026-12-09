@@ -59,16 +59,6 @@
   gap: .65rem 1rem;
 }
 
-.signIn {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  color: #e1ecff;
-  font-weight: 700;
-}
-
-.signIn:hover { color: #ffcd66; }
-
 .navLinks a,
 .footer a {
   display: inline-flex;
@@ -519,8 +509,18 @@
 }
 
 @media (max-width: 460px) {
-  .header nav { gap: .35rem; }
-  .header .button { min-height: 2.75rem; padding-inline: .76rem; }
-  .signIn { display: none; }
+  .header nav { gap: .45rem; }
+  .header .wordmark { font-size: clamp(1.15rem, 5.1vw, 1.55rem); }
+  .navActions {
+    flex-wrap: nowrap;
+    gap: .45rem;
+    margin-inline-start: auto;
+  }
+  .navActions > a {
+    min-height: 2.75rem;
+    padding-inline: .6rem;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
   .actions > a { flex: 1 1 10rem; }
 }

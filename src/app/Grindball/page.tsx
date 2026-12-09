@@ -72,7 +72,7 @@ export default async function GrindBallPage() {
             <a href="#play">Cage sessions</a>
           </div>
           <div className={styles.navActions}>
-            <a className={styles.signIn} href={login}>Sign in</a>
+            <a className={styles.secondaryButton} href={login}>Log in</a>
             <a className={styles.button} href={signup}>Create Account</a>
           </div>
         </nav>
