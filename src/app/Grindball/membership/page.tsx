@@ -6,7 +6,7 @@ const clubhouse = "https://clubhouse.grindbaseballlab.com";
 
 export const metadata: Metadata = {
   title: "Grind Ball Membership",
-  description: "Explore the $9.99 monthly Grind Ball Clubhouse membership for a custom in-game player, Grind Points, exclusive gear, and career stats.",
+  description: "Explore Grind Ball Clubhouse membership for $9.99 per month or $99.99 per year, with a custom player, Grind Points, exclusive gear, and career stats.",
   alternates: { canonical: "/Grindball/membership" },
 };
 
@@ -36,8 +36,9 @@ export default function GrindBallMembershipPage() {
               </ul>
             </div>
             <div className={styles.plan}>
-              <h2>Monthly Clubhouse plan</h2>
+              <h2>Clubhouse plans</h2>
               <p className={styles.price}><strong>$9.99</strong> <span>/ month</span></p>
+              <p className={styles.price}><strong>$99.99</strong> <span>/ year</span></p>
               <p className={styles.planNote}>Paid enrollment coming soon. Facility memberships and cage bookings are separate.</p>
               <a className={styles.button} href={`${clubhouse}/signup`}>Create Free Account</a>
               <a className={styles.textLink} href={`${clubhouse}/login`}>Already have an account? Sign in</a>

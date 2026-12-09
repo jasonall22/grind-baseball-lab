@@ -143,8 +143,9 @@ export default async function GrindBallPage() {
               <p className={styles.bodyCopy}>Bring your custom player to the plate, earn Grind Points, and track your career stats in Clubhouse.</p>
             </div>
             <div className={styles.plan}>
-              <h3>Monthly membership</h3>
+              <h3>Clubhouse plans</h3>
               <p className={styles.price}><strong>$9.99</strong> <span>/ month</span></p>
+              <p className={styles.bodyCopy}>Annual membership is $99.99.</p>
               <Link className={styles.button} href={membership}>Explore Grind Ball Membership</Link>
             </div>
           </div>
