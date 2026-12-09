@@ -39,9 +39,9 @@ export default function GrindBallMembershipPage() {
               <h2>Clubhouse plans</h2>
               <p className={styles.price}><strong>$9.99</strong> <span>/ month</span></p>
               <p className={styles.price}><strong>$99.99</strong> <span>/ year</span></p>
-              <p className={styles.planNote}>Paid enrollment coming soon. Facility memberships and cage bookings are separate.</p>
-              <a className={styles.button} href={`${clubhouse}/signup`}>Create Free Account</a>
-              <a className={styles.textLink} href={`${clubhouse}/login`}>Already have an account? Sign in</a>
+              <p className={styles.planNote}>Facility memberships and cage bookings are separate.</p>
+              <a className={styles.button} href={`${clubhouse}/membership`}>Join in Clubhouse</a>
+              <a className={styles.textLink} href={`${clubhouse}/signup`}>Create a free Clubhouse account</a>
             </div>
           </div>
           <Link className={styles.textLink} href="/Grindball">Back to Grind Ball</Link>
