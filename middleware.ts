@@ -13,6 +13,7 @@ function isPublicPath(pathname: string) {
     pathname === "/contact" ||
     pathname === "/clubhouse" ||
     pathname === "/Grindball" ||
+    pathname === "/Grindball/membership" ||
     pathname === "/liability"
   ) {
     return true;

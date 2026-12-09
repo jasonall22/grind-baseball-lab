@@ -7,7 +7,7 @@ import type { WebsiteSettings } from "@/lib/websiteSettings";
 
 export default function SiteChrome({ children, settings }: { children: React.ReactNode; settings: WebsiteSettings }) {
   const pathname = usePathname();
-  if (pathname === "/Grindball") {
+  if (pathname === "/Grindball" || pathname === "/Grindball/membership") {
     return <>{children}</>;
   }
 
