@@ -10,6 +10,7 @@ const description = "Hit a real baseball and watch the play unfold in a 3D ballp
 const clubhouse = "https://clubhouse.grindbaseballlab.com";
 const signup = `${clubhouse}/signup`;
 const login = `${clubhouse}/login`;
+const membership = "/Grindball/membership";
 const currentImages = "/grind-ball/current-players";
 const celebrationImage = `${currentImages}/sunset-park-celebration-2560.webp`;
 const celebrationSources = [832, 1440, 2560]
@@ -67,7 +68,7 @@ export default async function GrindBallPage() {
           <Link className={styles.wordmark} href="/Grindball" aria-current="page">GRIND<span>BALL</span></Link>
           <div className={styles.navLinks}>
             <a href="#ways-to-play">Game modes</a>
-            <a href="#membership">Membership</a>
+            <Link href={membership}>Membership</Link>
             <a href="#play">Cage sessions</a>
           </div>
           <div className={styles.navActions}>
@@ -89,6 +90,7 @@ export default async function GrindBallPage() {
               </p>
               <div className={styles.actions}>
                 <a className={styles.button} href={signup}>Create Account</a>
+                <Link className={styles.secondaryButton} href={membership}>Membership</Link>
                 <a className={styles.secondaryButton} href="#play">Plan a cage session</a>
               </div>
               <p className={styles.launch}>Free to create a player profile. Cage sessions are booked separately.</p>
@@ -137,20 +139,13 @@ export default async function GrindBallPage() {
         <section id="membership" className={`${styles.shell} ${styles.section}`} aria-labelledby="membership-title">
           <div className={styles.membership}>
             <div>
-              <h2 id="membership-title">Grind Ball Clubhouse</h2>
-              <p className={styles.bodyCopy}>Create a free account and build your player in the 3D locker. Upgrade to bring your custom player and gear into the game, earn Grind Points, and keep a record of your progress.</p>
-              <ul className={styles.benefits}>
-                <li>Play in the cage with your own avatar and equipped gear</li>
-                <li>Earn Grind Points and unlock member-exclusive virtual gear</li>
-                <li>Follow your career stats and achievements in Clubhouse</li>
-              </ul>
+              <h2 id="membership-title">Grind Ball Membership</h2>
+              <p className={styles.bodyCopy}>Bring your custom player to the plate, earn Grind Points, and track your career stats in Clubhouse.</p>
             </div>
             <div className={styles.plan}>
               <h3>Monthly membership</h3>
               <p className={styles.price}><strong>$9.99</strong> <span>/ month</span></p>
-              <p className={styles.planNote}>Paid enrollment coming soon. Cage time is booked separately.</p>
-              <a className={styles.button} href={signup}>Create Free Account</a>
-              <a className={styles.textLink} href={login}>Already have an account? Sign in</a>
+              <Link className={styles.button} href={membership}>Explore Grind Ball Membership</Link>
             </div>
           </div>
         </section>

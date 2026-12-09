@@ -381,6 +381,21 @@
 
 .membership h2 { max-width: none; }
 
+.membershipPage {
+  min-height: calc(100svh - 5rem);
+  background: radial-gradient(ellipse at 70% 0%, #1d3550, transparent 60%), #091320;
+}
+
+.membershipPage h1 {
+  margin-bottom: .85rem;
+  font-size: clamp(2.6rem, 5vw, 4.65rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.membershipPage .membership { margin-bottom: 1rem; }
+
 .benefits {
   display: grid;
   gap: .65rem;
@@ -402,9 +417,12 @@
   background: #091320;
 }
 
-.plan h3 {
+.plan h3,
+.plan h2 {
   color: #f1f4fa;
   font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0;
 }
 
 .price {
